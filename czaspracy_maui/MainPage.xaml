@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="czaspracy_maui.MainPage"
+             BackgroundColor="#E3F2FD">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Margin="20">
+            <Label
+                Text="Ewidencja czasu pracy"
+                TextColor="Black"
+                HorizontalOptions="Fill"
+                FontAttributes="Bold"
+                FontSize="Large" />
+            <Label
+                x:Name="StartTimeLabel"
+                Text="Czas rozpoczęcia: " 
+                TextColor="Black" 
+                HorizontalOptions="Fill" />
+            <Button
+                x:Name="EnterBtn"
+                Text="Zarejestruj wejście" 
+                Clicked="OnRegisterBtnClicked"
+                HorizontalOptions="Fill" 
+                BackgroundColor="#1976D2"/>
+            <Label
+                x:Name="EndTimeLabel"
+                Text="Czas zakończenia: " 
+                TextColor="Black" 
+                HorizontalOptions="Fill" />
+            <Button
+                x:Name="LeaveBtn"
+                Text="Zarejestruj wyjście" 
+                Clicked="OnRegisterBtnClicked"
+                HorizontalOptions="Fill" 
+                BackgroundColor="#1976D2"/>
+            <Label
+                Text="Frekwencja: " 
+                TextColor="Black" 
+                HorizontalOptions="Fill" />
+            <ProgressBar
+                x:Name="AttendanceBar"
+                Progress="0" 
+                HeightRequest="20" 
+                HorizontalOptions="Fill" />
+            <Label
+                Text="Zadania dnia: "
+                FontAttributes="Bold"
+                TextColor="Black"
+                Margin="0,20,0,5" />
+            <CollectionView
+                x:Name="TasksList"
+                BackgroundColor="White"
+                HeightRequest="200"
+                SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame
+                            Margin="0,2"
+                            Padding="10"
+                            CornerRadius="10"
+                            BackgroundColor="#BBDEFB">
+                            <Label
+                                Text="{Binding}"
+                                TextColor="Black"
+                                FontSize="14" />
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Spotkanie zespołu 10:00–11:00</x:String>
+                        <x:String>Analiza projektu 12:00–14:00</x:String>
+                        <x:String>Testy funkcjonalne 15:00–16:00</x:String>
+                    </x:Array>
+                </CollectionView.ItemsSource>
+            </CollectionView>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
